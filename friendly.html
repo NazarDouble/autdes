@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autism-Friendly Web Design</title>
+  <style>
+    :root {
+      --paper: #f8f3e8;
+      --paper-soft: #eee6d8;
+      --ink: #24313a;
+      --muted: #53626c;
+      --sage: #789173;
+      --sage-dark: #50684e;
+      --blue: #6d8b99;
+      --blue-dark: #456674;
+      --clay: #bd845f;
+      --line: #d7ccbc;
+      --focus: #174f67;
+      --white: #fffdf8;
+      --shadow: 0 10px 30px rgba(36, 49, 58, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(120, 145, 115, 0.14), transparent 34rem),
+        linear-gradient(180deg, var(--paper), #f4ecdf 55%, var(--paper-soft));
+      color: var(--ink);
+      font-family: Verdana, "Trebuchet MS", sans-serif;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--blue-dark);
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 0.12em;
+    }
+
+    a:hover {
+      color: var(--focus);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 4px solid var(--focus);
+      outline-offset: 4px;
+      border-radius: 0.25rem;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      z-index: 10;
+      padding: 0.65rem 0.9rem;
+      background: var(--ink);
+      color: var(--white);
+      transform: translateY(-140%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 1.25rem 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem;
+      background: rgba(255, 253, 248, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 1.1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 0.75rem;
+      background: var(--sage);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    nav a {
+      display: inline-block;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.7rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      background: var(--paper-soft);
+    }
+
+    main {
+      padding-bottom: 4rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      gap: 1.5rem;
+      align-items: stretch;
+      padding: 2rem 0 1.25rem;
+    }
+
+    .hero-card,
+    .panel {
+      background: rgba(255, 253, 248, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: clamp(1.5rem, 5vw, 3.25rem);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0 0 1rem;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid rgba(80, 104, 78, 0.25);
+      border-radius: 999px;
+      background: rgba(120, 145, 115, 0.12);
+      color: var(--sage-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    h1,
+    h2,
+    h3 {
+      max-width: 18ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 8vw, 4.8rem);
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+    }
+
+    h3 {
+      font-size: 1.35rem;
+    }
+
+    p {
+      max-width: 66ch;
+    }
+
+    .lead {
+      margin: 1.2rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.6rem;
+    }
+
+    .button {
+      display: inline-block;
+      min-height: 44px;
+      padding: 0.72rem 1rem;
+      border: 2px solid transparent;
+      border-radius: 0.8rem;
+      background: var(--blue-dark);
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button.secondary {
+      background: transparent;
+      border-color: var(--blue-dark);
+      color: var(--blue-dark);
+    }
+
+    .quiet-card {
+      padding: 1.5rem;
+    }
+
+    .quiet-card h2 {
+      max-width: none;
+      font-size: 1.55rem;
+    }
+
+    .status-list {
+      display: grid;
+      gap: 0.8rem;
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .status-list li {
+      padding: 0.8rem;
+      border-left: 0.35rem solid var(--sage);
+      border-radius: 0.7rem;
+      background: #f4efe6;
+    }
+
+    section {
+      margin-top: 1.5rem;
+      scroll-margin-top: 1rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .panel {
+      padding: 1.25rem;
+    }
+
+    .panel p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .number {
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      margin-bottom: 0.8rem;
+      border-radius: 0.6rem;
+      background: rgba(189, 132, 95, 0.17);
+      color: #7a4c2f;
+      font-weight: 700;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      display: flex;
+      gap: 0.7rem;
+      padding: 0.95rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+    }
+
+    .check {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 50%;
+      background: var(--sage);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+      max-width: 680px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-weight: 700;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.8rem;
+      border: 2px solid #bcb09f;
+      border-radius: 0.7rem;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .help {
+      margin: 0.3rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding: 1.5rem 0 2rem;
+      color: var(--muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      body {
+        font-size: 17px;
+      }
+
+      .topbar,
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero {
+        display: grid;
+      }
+
+      .grid,
+      .checklist {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="page">
+    <div class="topbar" aria-label="Site header">
+      <div class="brand" aria-label="Calm Web Guide">
+        <span class="brand-mark" aria-hidden="true">CW</span>
+        <span>Calm Web Guide</span>
+      </div>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#principles">Principles</a></li>
+          <li><a href="#checklist">Checklist</a></li>
+          <li><a href="#example">Example form</a></li>
+          <li><a href="#explanation">What I followed</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-card">
+        <p class="eyebrow">Autism-friendly website example</p>
+        <h1 id="page-title">A calm page that explains itself.</h1>
+        <p class="lead">
+          This website is designed to reduce sensory overload and make every action predictable.
+          It uses plain language, steady layout, readable text, and user control.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#checklist">View the checklist</a>
+          <a class="button secondary" href="#explanation">Read the explanation</a>
+        </div>
+      </div>
+
+      <aside class="panel quiet-card" aria-labelledby="comfort-title">
+        <h2 id="comfort-title">Comfort settings used</h2>
+        <ul class="status-list">
+          <li><strong>No flashing:</strong> there are no blinking or fast-moving elements.</li>
+          <li><strong>No sound:</strong> nothing plays automatically.</li>
+          <li><strong>Clear choices:</strong> navigation names match the page sections.</li>
+          <li><strong>Easy reading:</strong> text is large, spaced, and high contrast.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="principles" aria-labelledby="principles-title">
+      <div class="section-head">
+        <p class="eyebrow">Principles</p>
+        <h2 id="principles-title">Four rules for a lower-stress web page</h2>
+      </div>
+      <div class="grid">
+        <article class="panel">
+          <span class="number">1</span>
+          <h3>Make the layout predictable</h3>
+          <p>Use stable sections, clear headings, and navigation that stays consistent from top to bottom.</p>
+        </article>
+        <article class="panel">
+          <span class="number">2</span>
+          <h3>Reduce sensory load</h3>
+          <p>Avoid flashing, loud colors, pop-ups, autoplay media, and unnecessary motion.</p>
+        </article>
+        <article class="panel">
+          <span class="number">3</span>
+          <h3>Use plain language</h3>
+          <p>Short sentences and direct labels help people understand what will happen before they act.</p>
+        </article>
+        <article class="panel">
+          <span class="number">4</span>
+          <h3>Give users control</h3>
+          <p>People should be able to move, read, and complete tasks without time pressure.</p>
+        </article>
+        <article class="panel">
+          <span class="number">5</span>
+          <h3>Support keyboard access</h3>
+          <p>Every link and form field has a visible focus style so keyboard users can see where they are.</p>
+        </article>
+        <article class="panel">
+          <span class="number">6</span>
+          <h3>Do not rely on color alone</h3>
+          <p>Important meaning is written in text, not only shown by red, green, icons, or decoration.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="checklist" aria-labelledby="checklist-title">
+      <div class="section-head">
+        <p class="eyebrow">Checklist</p>
+        <h2 id="checklist-title">Autism-friendly design choices in this site</h2>
+      </div>
+      <ul class="checklist">
+        <li><span class="check" aria-hidden="true">✓</span><span>Muted cream, sage, blue, and clay colors instead of harsh neon colors.</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Large body text, generous line height, and short paragraphs.</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Simple top navigation with descriptive labels.</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>No autoplay video, audio, flashing banners, or forced animations.</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>Buttons and form fields are large enough to click or tap comfortably.</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>All form inputs have visible labels and helpful hint text.</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>The page works on mobile without hiding important content.</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span>A skip link lets keyboard users move straight to the main content.</span></li>
+      </ul>
+    </section>
+
+    <section id="example" aria-labelledby="form-title">
+      <div class="section-head">
+        <p class="eyebrow">Example form</p>
+        <h2 id="form-title">A calm contact form</h2>
+        <p>
+          This form is intentionally simple. It has one column, clear labels, no timer,
+          and no surprise validation messages.
+        </p>
+      </div>
+      <div class="panel">
+        <form>
+          <div>
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name">
+            <p class="help">Use the name you want us to call you.</p>
+          </div>
+          <div>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email">
+            <p class="help">We will only use this to reply to your message.</p>
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message"></textarea>
+            <p class="help">Write as much or as little as you want.</p>
+          </div>
+          <button class="button" type="submit">Send message</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="explanation" aria-labelledby="explanation-title">
+      <div class="section-head">
+        <p class="eyebrow">Explanation</p>
+        <h2 id="explanation-title">How this website follows the rules</h2>
+      </div>
+      <div class="grid">
+        <article class="panel">
+          <h3>Visual comfort</h3>
+          <p>I used an off-white background, muted colors, rounded panels, and readable contrast. This avoids visual shock while keeping the content clear.</p>
+        </article>
+        <article class="panel">
+          <h3>Predictability</h3>
+          <p>The navigation order matches the page order. Section headings describe exactly what each section contains.</p>
+        </article>
+        <article class="panel">
+          <h3>Motion control</h3>
+          <p>The page has no required animation. It also respects reduced-motion preferences in the CSS.</p>
+        </article>
+        <article class="panel">
+          <h3>Plain content</h3>
+          <p>The writing uses direct language, short paragraphs, and concrete examples instead of jokes, idioms, or hidden meaning.</p>
+        </article>
+        <article class="panel">
+          <h3>Accessible interaction</h3>
+          <p>Links, buttons, and inputs can be reached by keyboard and have strong visible focus outlines.</p>
+        </article>
+        <article class="panel">
+          <h3>No surprise pressure</h3>
+          <p>There are no pop-ups, countdowns, forced sounds, or sudden layout changes. Users can read at their own speed.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page">
+    <p>
+      Project note: this is Website 1, the autism-friendly version. Website 2 can intentionally break these rules for comparison.
+    </p>
+  </footer>
+</body>
+</html>

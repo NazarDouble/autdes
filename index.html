@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autism Web Design Comparison</title>
+  <style>
+    :root {
+      --cream: #f7f0e4;
+      --ink: #25323b;
+      --muted: #5a6972;
+      --sage: #748d6e;
+      --blue: #496d78;
+      --clay: #b67a58;
+      --white: #fffdf8;
+      --line: #d8ccb9;
+      --shadow: 0 18px 45px rgba(37, 50, 59, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(116, 141, 110, 0.24), transparent 26rem),
+        radial-gradient(circle at 85% 20%, rgba(182, 122, 88, 0.18), transparent 24rem),
+        linear-gradient(135deg, var(--cream), #ebe0cf);
+      color: var(--ink);
+      font-family: Verdana, "Trebuchet MS", sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    main {
+      width: min(1050px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 4rem 0;
+    }
+
+    .hero {
+      display: grid;
+      gap: 1.5rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow {
+      justify-self: center;
+      margin: 0;
+      padding: 0.4rem 0.75rem;
+      border: 1px solid rgba(73, 109, 120, 0.25);
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.72);
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    h1 {
+      max-width: 12ch;
+      margin: 0 auto;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.8rem, 9vw, 5.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-height: 360px;
+      padding: clamp(1.2rem, 4vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 1.4rem;
+      background: rgba(255, 253, 248, 0.86);
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+
+    .card.bad {
+      background: linear-gradient(135deg, rgba(255, 253, 248, 0.9), rgba(255, 235, 223, 0.85));
+    }
+
+    .tag {
+      width: fit-content;
+      padding: 0.3rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(116, 141, 110, 0.16);
+      color: #50684e;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .bad .tag {
+      background: rgba(182, 122, 88, 0.18);
+      color: #7c492c;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    ul {
+      display: grid;
+      gap: 0.45rem;
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    .button {
+      display: inline-block;
+      width: fit-content;
+      min-height: 44px;
+      margin-top: auto;
+      padding: 0.75rem 1rem;
+      border-radius: 0.8rem;
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .bad .button {
+      background: var(--clay);
+    }
+
+    .button:focus-visible {
+      outline: 4px solid #173f4d;
+      outline-offset: 4px;
+    }
+
+    footer {
+      margin-top: 2rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        padding: 2rem 0;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">One repository, two websites</p>
+      <h1 id="page-title">Autism Web Design Comparison</h1>
+      <p class="lead">
+        Use this homepage to open both assignment examples: one website follows autism-friendly guidelines,
+        and the other intentionally breaks them for comparison.
+      </p>
+    </section>
+
+    <section class="cards" aria-label="Website choices">
+      <article class="card">
+        <span class="tag">Website 1</span>
+        <h2>Autism-friendly version</h2>
+        <p>
+          A calm, readable website with predictable navigation, no autoplay, no flashing,
+          clear forms, visible focus states, and a full explanation section.
+        </p>
+        <ul>
+          <li>Muted colors</li>
+          <li>Plain language</li>
+          <li>Stable layout</li>
+          <li>Keyboard-friendly controls</li>
+        </ul>
+        <a class="button" href="friendly.html">Open friendly website</a>
+      </article>
+
+      <article class="card bad">
+        <span class="tag">Website 2</span>
+        <h2>Rule-breaking version</h2>
+        <p>
+          A deliberately uncomfortable website that demonstrates common mistakes:
+          visual overload, confusing navigation, poor labels, tiny text, and user pressure.
+        </p>
+        <ul>
+          <li>Harsh colors</li>
+          <li>Confusing layout</li>
+          <li>Distracting motion</li>
+          <li>Unclear interaction</li>
+        </ul>
+        <a class="button" href="bad.html">Open rule-breaking website</a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>GitHub Pages homepage: open this page first, then choose either example.</p>
+  </footer>
+</body>
+</html>
